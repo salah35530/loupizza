@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOUPIZZA – Food truck pizza artisanale</title>
+<meta name="description" content="LOUPIZZA, food truck de pizzas artisanales : où nous trouver cette semaine et toute la carte.">
+<meta name="theme-color" content="#6E7B59">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="LOUPIZZA – Food truck pizza artisanale">
+<meta property="og:description" content="Où nous trouver cette semaine et toute la carte.">
+<meta property="og:image" content="img/logo-droit.png">
+<link rel="icon" href="img/patte.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* Charte LOUPIZZA (charte graphique V1 + carte imprimée) */
+  :root {
+    --vert: #6E7B59; --creme: #F5E0A6; --creme2: #F3E6C6; --brun: #642B21; --brun2: #7a3226; --dore: #E6B35E;
+    /* DIN Condensed / DIN Alternate = typos de la carte (présentes sur iPhone et Mac), Barlow ailleurs */
+    --titre: "DIN Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+    --texte: "DIN Alternate", "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--vert) url(img/texture.jpg) repeat; background-size: 480px;
+    color: var(--creme); font-family: var(--texte); font-weight: 600; line-height: 1.4;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: 70px;
+  }
+  a { color: inherit; -webkit-tap-highlight-color: transparent; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--dore); outline-offset: 3px; }
+  .wrap { position: relative; max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* titres DIN Condensed : ligne de base basse, on recentre visuellement */
+  .din { font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+
+  /* ---------- empreintes patte + pizza (comme la carte : 23 %, débordantes) */
+  .patte { position: absolute; width: 46vw; max-width: 300px; opacity: .23; pointer-events: none; z-index: 0; }
+  main, header .wrap { z-index: 1; }
+
+  /* ---------- en-tête */
+  header { position: relative; overflow: hidden; padding: 38px 0 6px; text-align: center; }
+  header .pg { top: -5vw; left: -17vw; transform: rotate(-22deg); }
+  header .pd { top: -5vw; right: -17vw; transform: rotate(22deg); }
+  .logo { width: min(72vw, 420px); margin: 0 auto; }
+
+  /* ouverture : le camion traverse de droite à gauche et laisse le logo derrière lui */
+  .arrivee { position: relative; }
+  .arrivee.anim .logo { clip-path: inset(0 0 0 100%); }
+  .passage { position: absolute; left: 0; top: 50%; width: min(90vw, 540px); aspect-ratio: 1600 / 813;
+    margin-top: calc(min(90vw, 540px) * -813 / 1600 / 2); pointer-events: none; z-index: 2; will-change: transform; }
+  .passage img { position: absolute; display: block; max-width: none; }
+  .passage .caisse { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 5px rgba(40, 30, 10, .22)); }
+  .passage .jante { will-change: transform; }
+  .passage .av { left: calc((234.4 - 60) / 1600 * 100%); top: calc((667.2 - 60) / 813 * 100%); width: calc(120 / 1600 * 100%); }
+  .passage .ar { left: calc((1208.8 - 56) / 1600 * 100%); top: calc((678.4 - 56) / 813 * 100%); width: calc(112 / 1600 * 100%); }
+  .accroche { font-size: clamp(38px, 11vw, 64px); line-height: 1; margin-top: 14px; color: var(--creme); }
+
+  /* bandeau trapèze brun, même famille que FOODTRUCK / NOS CLASSIQUES */
+  .bandeau {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: var(--brun); color: var(--creme); padding: 9px 30px 6px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 16px 100%);
+    font-size: 27px; line-height: 1.05; text-align: center;
+  }
+  .bandeau::before, .bandeau::after { content: ""; flex: 0 0 26px; height: 2px; background: currentColor; margin-top: -3px; }
+  h2.bandeau { margin: 0 auto 22px; max-width: 440px; }
+
+  .cta { display: grid; gap: 12px; margin: 26px auto 0; max-width: 440px; }
+  .cta a { text-decoration: none; min-height: 56px; font-size: 26px; transition: transform .2s var(--ease), filter .2s; }
+  .cta a:active { transform: scale(.97); }
+  .cta .principal { background: var(--brun); }
+  .cta .ligne2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cta .clair { background: var(--creme); color: var(--brun); font-size: 22px; padding: 9px 20px 6px; }
+  .cta .clair::before, .cta .clair::after { display: none; }
+  .cta svg { width: 22px; height: 22px; flex: none; margin-top: -4px; }
+  @media (hover: hover) { .cta a:hover { filter: brightness(1.12); } }
+
+  section { position: relative; padding: 46px 0 8px; scroll-margin-top: 8px; }
+
+  /* ---------- nous trouver */
+  .camion { width: min(100%, 520px); margin: -6px auto 18px; filter: drop-shadow(0 10px 14px rgba(40, 30, 10, .35)); }
+  .reperer { text-align: center; font-size: 17px; color: var(--creme2); margin: -8px 0 22px; }
+  .jours { list-style: none; max-width: 560px; margin: 0 auto; }
+  .jour { position: relative; padding: 14px 0 15px; border-bottom: 1px dashed rgba(245, 224, 166, .35); }
+  .jour:last-child { border-bottom: 0; }
+  /* gauche : jour, lieu, adresse · droite : horaires puis Itinéraire */
+  .jour .ligne { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .jour .g { flex: 1; min-width: 0; }
+  .jour .d { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  .jour .nom { font-size: 30px; line-height: 1; }
+  .jour .heures { font-size: 25px; color: var(--dore); white-space: nowrap; }
+  .jour .lieu { font-size: 21px; margin-top: 5px; }
+  .jour .adresse { font-size: 16px; color: var(--creme2); margin-top: 1px; }
+  .jour .avenir { display: inline-block; vertical-align: middle; margin-left: 8px; background: var(--brun); color: var(--creme);
+    font-size: 13px; padding: 4px 12px 2px; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%); }
+  .jour .lieu.italique { font-style: italic; font-family: var(--texte); font-size: 18px; text-transform: none; }
+  .jour .itin {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; min-height: 44px; padding: 8px 18px 5px;
+    background: var(--creme); color: var(--brun); text-decoration: none; font-size: 19px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 9px 100%);
+  }
+  .jour .itin svg { width: 17px; height: 17px; margin-top: -3px; }
+  .jour.ferme { opacity: .55; }
+  .jour.ferme .heures { color: var(--creme2); }
+  /* jour en cours : encadré doré comme « NOS SUPPLÉMENTS » */
+  .jour.auj { border: 2px solid var(--dore); border-radius: 12px; padding: 22px 16px 16px; margin: 18px -6px 8px; background: rgba(100, 43, 33, .28); }
+  .jour .badge {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: var(--brun); color: var(--creme); font-size: 18px; padding: 6px 22px 3px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 9px 100%);
+  }
+  .note { text-align: center; font-size: 16px; color: var(--creme2); margin-top: 18px; }
+
+  /* ---------- la carte (copie de la mise en page imprimée) */
+  .colonnes { display: grid; gap: 40px; }
+  @media (min-width: 820px) { .colonnes { grid-template-columns: 1fr 1fr; gap: 0 46px; } }
+  .colonne h3.bandeau { margin-bottom: 14px; }
+  .tailles, .pizza .l1 { display: grid; grid-template-columns: 1fr 72px 72px; align-items: baseline; }
+  .tailles { font-size: 16px; color: var(--dore); margin-bottom: 4px; }
+  .tailles span, .pizza .prix { text-align: right; }
+  .pizza { padding: 11px 0; }
+  .pizza .nom { font-size: 26px; line-height: 1.05; }
+  .pizza .prix { font-size: 24px; color: var(--dore); }
+  .pizza .desc { font-size: 15.5px; color: var(--creme2); margin-top: 3px; line-height: 1.38; }
+
+  .supp { position: relative; border: 2px solid var(--dore); border-radius: 14px; padding: 34px 22px 16px; margin-top: 44px; }
+  .supp h3.bandeau { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 24px; }
+  .supp .ligne { display: flex; justify-content: space-between; font-size: 24px; padding: 4px 0; }
+  .supp .ligne span:last-child { color: var(--dore); }
+  .mention { font-size: 14px; color: var(--creme2); margin-top: 26px; }
+  .carte-patte { bottom: 120px; left: -16vw; width: 40vw; transform: rotate(18deg); }
+  .trouver-patte { top: 30px; right: -20vw; width: 42vw; transform: rotate(28deg); }
+
+  /* ---------- pied brun (comme le bas de la carte) */
+  footer { position: relative; background: var(--brun); margin-top: 40px; padding: 30px 0 34px; text-align: center; z-index: 1; }
+  footer .titre { font-size: 25px; }
+  footer .contacts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; margin-top: 10px; }
+  footer .contacts a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 30px; min-height: 44px; }
+  footer .contacts svg { width: 28px; height: 28px; margin-top: -5px; }
+  footer .sep { width: 2px; height: 28px; background: var(--creme); opacity: .8; }
+  footer .credit { font-family: var(--texte); font-size: 12px; opacity: .6; margin-top: 22px; }
+  footer .credit a { text-decoration: none; }
+
+  /* ---------- barre fixe téléphone */
+  .barre {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--brun); border-top: 2px solid var(--dore); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .barre a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; text-decoration: none; font-size: 16px; }
+  .barre a.actif { color: var(--dore); }
+  .barre svg { width: 22px; height: 22px; }
+  @media (min-width: 820px) { .barre { display: none; } body { padding-bottom: 0; } .patte { max-width: 340px; } }
+
+  /* ---------- apparition douce */
+  .rev { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .rev.vu { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rev { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-combine" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.5c.5 0 .9.3 1.1.7l1.6 3.8c.2.5.1 1-.3 1.4L7.3 10a13 13 0 0 0 6.7 6.7l1.6-1.7c.4-.4.9-.5 1.4-.3l3.8 1.6c.4.2.7.6.7 1.1v3c0 1-.8 1.8-1.8 1.8A17.9 17.9 0 0 1 1.8 4.3c0-1 .8-1.8 1.8-1.8z"/></symbol>
+  <symbol id="i-part" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C7 2 3.1 3.6 2 4.4L12 22 22 4.4C20.9 3.6 17 2 12 2zm-3 6.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm6 1.3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm-3.4 4.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M9.3 6.8c.3 0 .6.2.7.5l.8 1.9c.1.3 0 .6-.2.8l-.8.8a8 8 0 0 0 3.4 3.4l.8-.8c.2-.2.5-.3.8-.2l1.9.8c.3.1.5.4.5.7v1.6c0 .5-.4.9-.9.9A9.4 9.4 0 0 1 6.8 7.7c0-.5.4-.9.9-.9z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <img class="patte pg" src="img/patte.png" alt="" aria-hidden="true">
+  <img class="patte pd" src="img/patte.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="arrivee" id="arrivee">
+      <img class="logo" src="img/logo-droit.png" alt="LOUPIZZA Foodtruck" width="900" height="448">
+    </div>
+    <p class="accroche din">Pizza artisanale</p>
+    <nav class="cta" aria-label="Accès rapide">
+      <a class="bandeau din principal" href="#trouver"><svg aria-hidden="true"><use href="#i-pin"/></svg>Nous trouver</a>
+      <div class="ligne2">
+        <a class="bandeau din clair" href="#carte">La carte</a>
+        <a class="bandeau din clair" href="tel:+33612429834">Commander</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="trouver">
+    <img class="patte trouver-patte" src="img/patte.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <h2 class="bandeau din rev">Nous trouver</h2>
+      <ul class="jours" id="jours"></ul>
+      <p class="note rev">Commandes de préférence par téléphone au 06 12 42 98 34</p>
+    </div>
+  </section>
+
+  <section id="carte">
+    <img class="patte carte-patte" src="img/patte.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="colonnes" id="menu"></div>
+      <p class="mention">Origine des viandes : France et UE — Liste des allergènes disponible au camion</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="titre din">Commandes de préférence par téléphone</p>
+    <div class="contacts din">
+      <a href="tel:+33612429834"><svg aria-hidden="true"><use href="#i-tel"/></svg>06 12 42 98 34</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://www.instagram.com/loupizza.foodtruck/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>loupizza.foodtruck</a>
+    </div>
+    <p class="credit">Site réalisé par <a href="https://www.accesspubcom.fr" target="_blank" rel="noopener">Access Pub Com</a></p>
+  </div>
+</footer>
+
+<nav class="barre din" aria-label="Navigation">
+  <a href="#trouver" data-s="trouver"><svg aria-hidden="true"><use href="#i-pin"/></svg>Nous trouver</a>
+  <a href="#carte" data-s="carte"><svg aria-hidden="true"><use href="#i-part"/></svg>La carte</a>
+  <a href="tel:+33612429834"><svg aria-hidden="true"><use href="#i-combine"/></svg>Appeler</a>
+</nav>
+
+<script>
+/* ============ À MODIFIER : emplacements de la semaine ============
+   lieu: "" = jour fermé. maps: adresse ou coordonnées GPS pour le bouton Itinéraire (sinon l'adresse est utilisée). */
+const EMPLACEMENTS = [
+  { jour: "Lundi",    lieu: "",          adresse: "",                  heures: "",               maps: "" },
+  { jour: "Mardi",    lieu: "Amanlis",   adresse: "Place de la mairie", heures: "16h00 à 20h30", maps: "Place de la mairie, 35150 Amanlis" },
+  { jour: "Mercredi", lieu: "Brécé",     adresse: "Place de la mairie", heures: "17h00 à 21h00", maps: "Place de la mairie, 35530 Brécé" },
+  { jour: "Jeudi",    lieu: "",          adresse: "",                  heures: "",               maps: "" },
+  { jour: "Vendredi", lieu: "Rendez-vous en janvier pour découvrir le lieu…", adresse: "", heures: "17h00 à 21h00", maps: "", avenir: true },
+  { jour: "Samedi",   lieu: "Dourdain",  adresse: "Place de la mairie", heures: "17h00 à 21h00", maps: "Place de la mairie, 35450 Dourdain" },
+  { jour: "Dimanche", lieu: "Chantepie", adresse: "Rosa Parks",         heures: "17h00 à 21h00", maps: "Place Rosa Parks, 35135 Chantepie" },
+];
+
+/* ============ La carte (textes de la carte imprimée) ============ */
+const CARTE = [
+  { titre: "Nos classiques", pizzas: [
+    ["BAMBINO", "8,00", "", "Base tomate, mozzarella, jambon, origan"],
+    ["MARGHERITA", "8,50", "9,50", "Base tomate, mozzarella, origan, olives"],
+    ["REINE", "9,50", "11,50", "Base tomate, mozzarella, jambon, champignons, origan, olives"],
+    ["PEPPERONI", "9,50", "11,50", "Base tomate, mozzarella, pepperoni, origan, olives"],
+    ["4 FROMAGES", "10,50", "12,50", "Base tomate, mozzarella, cheddar, gorgonzola AOP, chèvre, origan, olives"],
+    ["VÉGÉTARIENNE", "10,50", "12,50", "Base tomate, mozzarella, poivrons, oignons rouges, champignons, persillade, origan, olives"],
+    ["CHÈVRE MIEL", "10,50", "12,50", "Base crème, mozzarella, poitrine fumée, chèvre, miel, origan, olives"],
+    ["CALZONE", "10,50", "12,50", "Base tomate, mozzarella, jambon, jaune d’œuf, crème fraiche"],
+  ]},
+  { titre: "Nos spéciales", pizzas: [
+    ["CARBONARA", "11,00", "13,00", "Base crème, mozzarella, poitrine fumée, Grana Padano AOP, jaune d’oeuf, poivre noir, origan"],
+    ["NORVÉGIENNE", "12,00", "14,00", "Base crème, mozzarella, saumon fumé, tomates, origan, olives, citron"],
+    ["BURGER", "11,50", "13,50", "Base tomate, mozzarella, viande hachée pur boeuf, oignons rouges, cheddar, tomates, sauce burger, cornichons, origan"],
+    ["POULÉSTO", "11,50", "13,50", "Base crème, mozzarella, poulet, oignons rouges, champignons, ricotta, pesto, origan, olives"],
+    ["TARTIFLETTE", "11,00", "13,00", "Base crème, mozzarella, reblochon AOP, lardons, pommes de terre, oignons rouges, origan"],
+    ["CAMPAGNARDE", "11,50", "13,50", "Base tomate, mozzarella, lardons, pommes de terre, oignons rouges, champignons, persillade, origan, olives"],
+    ["LOUPIZZA", "11,00", "13,00", "Base tomate, mozzarella, pepperoni, ricotta, oignons rouges, origan, olives"],
+    ["ORIENTALE", "11,50", "13,50", "Base tomate, mozzarella, viande hachée pur boeuf, merguez, poivrons, oignons rouges, origan, olives"],
+    ["KEBAB", "11,00", "13,00", "Base crème, mozzarella, viande kebab, oignons rouges, tomates, sauce blanche, origan"],
+  ]},
+];
+const SUPPLEMENTS = [["Viandes et poissons", "1,50"], ["Légumes", "0,50"], ["Fromages / oeuf", "1,00"]];
+
+/* ============ rendu ============ */
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const auj = (new Date().getDay() + 6) % 7;   // 0 = lundi
+
+document.getElementById("jours").innerHTML = EMPLACEMENTS
+  .map((e, i) => ({ ...e, i }))
+  .filter(e => e.lieu)                         // jours fermés non affichés
+  .map(e => {
+    const cible = e.maps || e.adresse, estAuj = e.i === auj;
+    return `<li class="jour rev${estAuj ? " auj" : ""}">
+      ${estAuj ? '<span class="badge din">Aujourd’hui</span>' : ""}
+      <div class="ligne">
+        <div class="g">
+          <span class="nom din">${esc(e.jour)}${e.avenir ? '<span class="avenir din">À venir</span>' : ""}</span>
+          <div class="lieu din${e.avenir ? " italique" : ""}">${esc(e.lieu)}</div>
+          ${e.adresse ? `<div class="adresse">${esc(e.adresse)}</div>` : ""}
+        </div>
+        <div class="d">
+          <span class="heures din">${esc(e.heures)}</span>
+          ${cible && cible !== "XX" ? `<a class="itin din" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cible)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire</a>` : ""}
+        </div>
+      </div>
+    </li>`;
+  }).join("");
+
+document.getElementById("menu").innerHTML = CARTE.map((c, k) => `
+  <div class="colonne">
+    <h3 class="bandeau din rev">${esc(c.titre)}</h3>
+    <div class="tailles din"><span></span><span>26 CM</span><span>33 CM</span></div>
+    ${c.pizzas.map(([n, a, b, d]) => `<div class="pizza rev">
+      <div class="l1"><span class="nom din">${esc(n)}</span><span class="prix din">${a} €</span><span class="prix din">${b ? b + " €" : ""}</span></div>
+      <p class="desc">${esc(d)}</p></div>`).join("")}
+    ${k === 0 ? `<div class="supp rev"><h3 class="bandeau din">Nos suppléments</h3>
+      ${SUPPLEMENTS.map(([n, p]) => `<div class="ligne din"><span>${esc(n)}</span><span>${p} €</span></div>`).join("")}</div>` : ""}
+  </div>`).join("");
+
+/* apparition au défilement + onglet actif de la barre */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); } }),
+  { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+const liens = document.querySelectorAll(".barre a[data-s]");
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) liens.forEach(a => a.classList.toggle("actif", a.dataset.s === e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => so.observe(s));
+
+/* ============ ouverture : passage du camion ============ */
+(() => {
+  const scene = document.getElementById("arrivee");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  scene.classList.add("anim");
+  const logo = scene.querySelector(".logo");
+  const camion = document.createElement("div");
+  camion.className = "passage"; camion.setAttribute("aria-hidden", "true");
+  camion.innerHTML = '<img class="caisse" src="img/camion/camion.png" alt=""><img class="jante av" src="img/camion/jante-av.png" alt=""><img class="jante ar" src="img/camion/jante-ar.png" alt="">';
+  scene.appendChild(camion);
+  const jantes = camion.querySelectorAll(".jante");
+  const imgs = [...camion.querySelectorAll("img"), logo];
+  const pret = Promise.all(imgs.map(i => i.complete && i.naturalWidth ? 0 : new Promise((ok, ko) => { i.onload = ok; i.onerror = ko; })));
+  const fin = () => { camion.remove(); scene.classList.remove("anim"); logo.style.clipPath = ""; };
+  pret.then(() => {
+    const DUREE = 3000, ARRIERE = 1958 / 2000;          // arrière de la caisse, en part de la largeur du camion
+    const sc = scene.getBoundingClientRect(), lg = logo.getBoundingClientRect();
+    const w = camion.offsetWidth, rRoue = w * 60 / 1600;
+    const x0 = innerWidth - sc.left + 10, x1 = -sc.left - w - 10;
+    const lisse = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    let t0 = null, xPrec = x0, angle = 0;
+    const image = now => {
+      if (t0 === null) t0 = now;
+      const k = Math.min(1, (now - t0) / DUREE), x = x0 + (x1 - x0) * (0.15 * k + 0.85 * lisse(k));
+      angle += (x - xPrec) / rRoue * 180 / Math.PI; xPrec = x;
+      const saut = Math.sin(now / 55) * 0.8;
+      camion.style.transform = `translate(${x}px, ${saut}px)`;
+      jantes.forEach(j => { j.style.transform = `translateY(${-saut}px) rotate(${angle}deg)`; });
+      const bord = sc.left + x + w * ARRIERE - lg.left;    // tout ce qui est derrière le camion apparaît
+      logo.style.clipPath = `inset(0 0 0 ${Math.max(0, Math.min(lg.width, bord))}px)`;
+      if (k < 1) requestAnimationFrame(image); else fin();
+    };
+    requestAnimationFrame(image);
+  }).catch(fin);
+})();
+</script>
+</body>
+</html>
